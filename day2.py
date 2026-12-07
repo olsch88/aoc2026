@@ -23,18 +23,19 @@ def solve_part1(data: str) -> int:
     return total_steps
 
 
-def sort_instructions(data: str)->str:
-    new_str=""
-    colors= "rvbgyo"
+def sort_instructions(data: str) -> str:
+    new_str = ""
+    colors = "rvbgyo"
     for c in colors:
-        count= data.count(c)
-        new_str=new_str+c*count
-    
+        count = data.count(c)
+        new_str = new_str + c * count
+
     return new_str
+
 
 def solve_part2(data: str) -> int:
     new_data = sort_instructions(data)
-    
+
     return solve_part1(new_data)
 
 
@@ -43,12 +44,13 @@ def tests():
     assert solve_part1("roygbv") == 11
     assert solve_part1("vbgyor") == 30
     assert solve_part1("vvvvvv") == 35
-    assert sort_instructions("rybryb")=="rrbbyy"
-    assert sort_instructions("vrvbvg")=="rvvvbg"
-    assert solve_part2("rybryb")==32
-    assert solve_part2("vrvbvg")==33
-    assert solve_part2("groovyyoyo")==55
-    assert solve_part2("roygbvroygbvroygbv")==103
+    assert sort_instructions("rybryb") == "rrbbyy"
+    assert sort_instructions("vrvbvg") == "rvvvbg"
+    assert solve_part2("rybryb") == 32
+    assert solve_part2("vrvbvg") == 33
+    assert solve_part2("groovyyoyo") == 55
+    assert solve_part2("roygbvroygbvroygbv") == 103
+
 
 if __name__ == "__main__":
     tests()
